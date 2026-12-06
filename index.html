@@ -124,12 +124,7 @@
       border-radius: 6px;
       font-size: 13px;
     }
-    .tile.empty {
-      background: rgba(255, 255, 255, 0.08) !important;
-      border: 1px dashed rgba(251, 191, 36, 0.45);
-      color: transparent;
-      cursor: default;
-    }
+    .tile.pick { outline: 3px solid var(--gold); }
     .vid-box {
       display: none;
       margin-top: 12px;
@@ -197,7 +192,7 @@
       <section class="box" id="edit-box">
         <h3>Customize Everything</h3>
         <p style="font-family:sans-serif; font-size:13px; color:#555; margin-bottom:10px;">
-          If you upload <code>photo1.jpg</code>, <code>photo2.jpg</code>, <code>photo3.jpg</code> into your GitHub repo, type <code>photo1.jpg</code> in the photo box so it appears on every device.
+          Upload <code>photo1.jpg</code>, <code>photo2.jpg</code>, <code>photo3.jpg</code> into your GitHub repo, then type <code>photo1.jpg</code> in the box so Fathallah sees them on his phone too.
         </p>
         <div class="grid3">
           <div>
@@ -238,8 +233,8 @@
       </section>
 
       <section class="box">
-        <h2>Memory Puzzles</h2>
-        <p style="font-family:sans-serif; font-size:14px; color:#555;">Slide each piece into its right spot to complete the picture.</p>
+        <h2>3×3 Memory Puzzles</h2>
+        <p style="font-family:sans-serif; font-size:14px; color:#555;">Tap one piece, then tap another piece to swap their places.</p>
         <div class="grid3" id="puzzles"></div>
       </section>
 
@@ -296,26 +291,10 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    function solvableBoard() {
-      const solved = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      const arr = [...solved];
-      let empty = 8;
-      for (let step = 0; step < 36; step++) {
-        const r = Math.floor(empty / 3);
-        const c = empty % 3;
-        const neighbors = [];
-        if (r > 0) neighbors.push((r - 1) * 3 + c);
-        if (r < 2) neighbors.push((r + 1) * 3 + c);
-        if (c > 0) neighbors.push(r * 3 + (c - 1));
-        if (c < 2) neighbors.push(r * 3 + (c + 1));
-        const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
-        [arr[empty], arr[pick]] = [arr[pick], arr[empty]];
-        empty = pick;
-      }
-      if (arr.every((v, i) => v === i)) {
-        [arr[0], arr[1]] = [arr[1], arr[0]];
-      }
-      return arr;
+    function shuffled9() {
+      const a = [0,1,2,3,4,5,6,7,8];
+      do { a.sort(() => Math.random() - 0.5); } while (a.every((v, i) => v === i));
+      return a;
     }
 
     const palette = [["#2E2656","#F472B6"],["#1E1B4B","#FBBF24"],["#4C1D4B","#FB7185"]];
@@ -327,7 +306,8 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       img: localStorage.getItem("f_img_"+i) || sampleImg("Memory "+(i+1), palette[i][0], palette[i][1]),
       vidFile: localStorage.getItem("f_vid_"+i) || "",
       vidUrl: localStorage.getItem("f_url_"+i) || "",
-      tiles: solvableBoard(),
+      tiles: shuffled9(),
+      pick: null,
       done: false
     }));
 
@@ -366,7 +346,8 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       r.onload = ev => {
         if (kind === "img") {
           data[i].img = ev.target.result;
-          data[i].tiles = solvableBoard();
+          data[i].tiles = shuffled9();
+          data[i].pick = null;
           data[i].done = false;
           try { localStorage.setItem("f_img_"+i, ev.target.result); } catch(_) {}
         } else {
@@ -401,7 +382,8 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         const imgVal = document.getElementById("img"+i).value.trim();
         if (imgVal) {
           data[i].img = imgVal;
-          data[i].tiles = solvableBoard();
+          data[i].tiles = shuffled9();
+          data[i].pick = null;
           data[i].done = false;
           try { localStorage.setItem("f_img_"+i, imgVal); } catch(_) {}
         }
@@ -414,18 +396,19 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       alert("Saved!");
     }
 
-    function slideTile(p, pos) {
+    function swapTile(p, pos) {
       const item = data[p];
       if (item.done) return;
-      const empty = item.tiles.indexOf(8);
-      const r1 = Math.floor(pos / 3), c1 = pos % 3;
-      const r2 = Math.floor(empty / 3), c2 = empty % 3;
-      const isAdjacent = Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
-      if (!isAdjacent) return;
-
-      [item.tiles[pos], item.tiles[empty]] = [item.tiles[empty], item.tiles[pos]];
-      if (item.tiles.every((v, idx) => v === idx)) {
-        item.done = true;
+      if (item.pick === null) {
+        item.pick = pos;
+      } else if (item.pick === pos) {
+        item.pick = null;
+      } else {
+        [item.tiles[item.pick], item.tiles[pos]] = [item.tiles[pos], item.tiles[item.pick]];
+        item.pick = null;
+        if (item.tiles.every((v, idx) => v === idx)) {
+          item.done = true;
+        }
       }
       renderPuzzles();
     }
@@ -455,14 +438,12 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         const b = document.createElement("div");
         b.className = "board";
         item.tiles.forEach((piece, pos) => {
-          const isEmpty = piece === 8 && !item.done;
           const t = document.createElement("button");
-          t.className = "tile" + (isEmpty ? " empty" : "");
-          if (!isEmpty) {
-            t.style.backgroundImage = `url("${item.img}")`;
-            t.style.backgroundPosition = `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
-          }
-          t.onclick = () => slideTile(p, pos);
+          t.className = "tile" + (item.pick === pos ? " pick" : "");
+          t.style.backgroundImage = `url("${item.img}")`;
+          t.style.backgroundPosition = `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
+          t.textContent = item.done ? "" : (pos + 1);
+          t.onclick = () => swapTile(p, pos);
           b.appendChild(t);
         });
         card.appendChild(b);
