@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Fathallah</title>
+  <title>Happy Birthday, Lhbib Dyali</title>
   <style>
     :root {
-      --navy: #141E30;
-      --cream: #FAF7F2;
-      --terracotta: #D96B43;
-      --sage: #8FA893;
-      --gold: #D4AF37;
+      --indigo: #1E1B4B;
+      --indigo-soft: #2E2656;
+      --blush: #FFF1F5;
+      --peach: #FFE4E6;
+      --rose: #E11D48;
+      --pink: #F472B6;
+      --gold: #FBBF24;
+      --ink: #1F1937;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Georgia, serif;
-      background: var(--cream);
-      color: var(--navy);
+      background: linear-gradient(180deg, var(--blush) 0%, var(--peach) 100%);
+      color: var(--ink);
       line-height: 1.6;
+      min-height: 100vh;
     }
     .lock {
       min-height: 100vh;
-      background: var(--navy);
-      color: var(--cream);
+      background: radial-gradient(circle at top, #37306B 0%, var(--indigo) 70%);
+      color: #FFF8FA;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -30,97 +34,103 @@
       text-align: center;
     }
     .card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--gold);
-      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      border-radius: 22px;
       padding: 30px 22px;
-      max-width: 420px;
+      max-width: 430px;
       width: 100%;
     }
     .clue {
       margin: 16px 0;
       padding: 12px;
-      border-left: 3px solid var(--terracotta);
-      background: rgba(250,247,242,0.08);
+      border-left: 3px solid var(--pink);
+      background: rgba(255, 228, 230, 0.14);
       border-radius: 10px;
     }
     input, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid #ccc;
+      border: 1px solid #E5B8C6;
       margin: 6px 0 12px;
       font-family: sans-serif;
+      background: #fff;
+      color: var(--ink);
     }
     button {
       cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-weight: bold;
       font-family: sans-serif;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .btn-terra { background: var(--terracotta); color: #fff; }
-    .btn-gold { background: var(--gold); color: var(--navy); }
-    .btn-sage { background: var(--sage); color: var(--navy); }
-    .btn-navy { background: var(--navy); color: var(--cream); }
+    button:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--indigo); }
+    .btn-pink { background: var(--pink); color: #fff; }
+    .btn-indigo { background: var(--indigo); color: #FFF8FA; }
 
     #app { display: none; padding-bottom: 60px; }
     header {
-      background: var(--navy);
-      color: var(--cream);
+      background: linear-gradient(135deg, var(--indigo) 0%, #3B2F7A 60%, #7C2D55 100%);
+      color: #FFF8FA;
       padding: 36px 20px;
       text-align: center;
       border-bottom: 4px solid var(--gold);
     }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px; }
     .box {
-      background: #fff;
-      border: 1px solid rgba(20,30,48,0.12);
-      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(225, 29, 72, 0.16);
+      border-radius: 20px;
       padding: 20px;
       margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(30, 27, 75, 0.06);
     }
     .grid3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 16px;
       margin-top: 12px;
     }
     .p-card {
-      background: var(--cream);
+      background: var(--blush);
       border-radius: 14px;
       padding: 14px;
-      border: 1px solid rgba(20,30,48,0.12);
+      border: 1px solid rgba(244, 114, 182, 0.35);
     }
     .board {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       aspect-ratio: 1/1;
-      background: var(--navy);
+      background: var(--indigo);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 12px;
       margin: 10px 0;
     }
     .tile {
       background-size: 300% 300%;
       color: #fff;
       font-weight: bold;
-      text-shadow: 0 1px 3px #000;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 5px;
+      border-radius: 6px;
     }
     .tile.pick { outline: 3px solid var(--gold); }
     .vid-box {
       display: none;
       margin-top: 10px;
       padding: 10px;
-      border-radius: 10px;
-      background: var(--navy);
-      color: var(--cream);
+      border-radius: 12px;
+      background: var(--indigo);
+      color: #FFF8FA;
       font-size: 13px;
     }
     .vid-box.open { display: block; }
@@ -128,7 +138,30 @@
       width: 100%;
       margin-top: 8px;
       border-radius: 8px;
-      max-height: 200px;
+      max-height: 210px;
+    }
+    .truth-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--blush);
+      color: var(--ink);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      margin-top: 8px;
+    }
+    .game-arena {
+      position: relative;
+      height: 170px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #2E2656 0%, #582C5C 100%);
+      overflow: hidden;
+      margin-top: 10px;
+      border: 2px solid var(--gold);
+    }
+    .heart-target {
+      position: absolute;
+      font-size: 28px;
+      background: transparent;
+      padding: 4px;
     }
     #edit-box { display: none; border: 2px solid var(--gold); }
     .letter { white-space: pre-line; font-size: 16px; }
@@ -138,63 +171,95 @@
 
   <section class="lock" id="lock">
     <div class="card">
-      <p style="color:var(--gold); font-family:sans-serif; font-size:12px;">BIRTHDAY SURPRISE</p>
-      <h1 style="margin-top:6px;">For Fathallah</h1>
+      <p style="color:var(--gold); font-family:sans-serif; font-size:12px; letter-spacing:1px;">BIRTHDAY SURPRISE</p>
+      <h1 style="margin-top:6px;">For Lhbib Dyali</h1>
       <div class="clue">"the password kibda b K wkissali biha 😝"</div>
       <input type="password" id="pw" placeholder="Password..." />
-      <button class="btn-terra" style="width:100%;" onclick="checkPw()">Unlock</button>
-      <p id="pw-err" style="color:#ff9b80; font-family:sans-serif; font-size:13px; margin-top:8px;"></p>
+      <button class="btn-rose" style="width:100%;" onclick="checkPw()">Unlock</button>
+      <p id="pw-err" style="color:#FDE047; font-family:sans-serif; font-size:13px; margin-top:8px;"></p>
     </div>
   </section>
 
   <div id="app">
     <header>
-      <h1 id="title">Happy Birthday, Laamar Dyali</h1>
-      <p style="margin:8px 0 16px; opacity:0.85;">3 puzzles, 3 videos, a quick game, and a note for you.</p>
-      <button class="btn-gold" onclick="toggleEdit()">Edit / Add Photos & Videos</button>
+      <h1>Happy Birthday, Lhbib Dyali</h1>
+      <p style="margin:8px 0 16px; opacity:0.9;">3 puzzles, 3 videos, games for us, and a letter from my heart.</p>
+      <button class="btn-gold" onclick="toggleEdit()">Edit Photos, Videos, Games & Letter</button>
     </header>
 
     <main class="wrap">
       <section class="box" id="edit-box">
-        <h3>Customize Media & Letter</h3>
+        <h3>Customize Everything</h3>
+        <p style="font-family:sans-serif; font-size:13px; color:#555; margin-bottom:10px;">
+          Tip: If you upload <code>photo1.jpg</code>, <code>photo2.jpg</code>, <code>photo3.jpg</code> into your GitHub repo, type <code>photo1.jpg</code> in the photo name/link box so it shows for everyone!
+        </p>
         <div class="grid3">
           <div>
             <strong>#1 Photo & Video</strong>
+            <input type="text" id="img0" placeholder="Photo file or link (e.g. photo1.jpg)" />
             <input type="file" accept="image/*" onchange="upFile(event, 0, 'img')" />
             <input type="file" accept="video/*" onchange="upFile(event, 0, 'vid')" />
-            <input type="text" id="url0" placeholder="Video link (YouTube/MP4)" />
+            <input type="text" id="url0" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
           <div>
             <strong>#2 Photo & Video</strong>
+            <input type="text" id="img1" placeholder="Photo file or link (e.g. photo2.jpg)" />
             <input type="file" accept="image/*" onchange="upFile(event, 1, 'img')" />
             <input type="file" accept="video/*" onchange="upFile(event, 1, 'vid')" />
-            <input type="text" id="url1" placeholder="Video link (YouTube/MP4)" />
+            <input type="text" id="url1" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
           <div>
             <strong>#3 Photo & Video</strong>
+            <input type="text" id="img2" placeholder="Photo file or link (e.g. photo3.jpg)" />
             <input type="file" accept="image/*" onchange="upFile(event, 2, 'img')" />
             <input type="file" accept="video/*" onchange="upFile(event, 2, 'vid')" />
-            <input type="text" id="url2" placeholder="Video link (YouTube/MP4)" />
+            <input type="text" id="url2" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
         </div>
+
+        <hr style="margin:14px 0; opacity:0.25;" />
+        <strong>2 Truths & 1 Lie (Edit statements & mark which one is the LIE)</strong>
+        <input type="text" id="t0" placeholder="Statement 1" />
+        <input type="text" id="t1" placeholder="Statement 2" />
+        <input type="text" id="t2" placeholder="Statement 3" />
+        <label style="font-family:sans-serif; font-size:13px;">Which number is the LIE? (1, 2, or 3)</label>
+        <input type="number" id="lie-idx" min="1" max="3" />
+
         <label style="font-family:sans-serif; font-size:13px; font-weight:bold;">Letter</label>
         <textarea id="letter-edit" rows="6"></textarea>
-        <button class="btn-terra" onclick="saveEdit()">Save</button>
-        <button class="btn-navy" onclick="toggleEdit()">Close</button>
+        <button class="btn-rose" onclick="saveEdit()">Save Changes</button>
+        <button class="btn-indigo" onclick="toggleEdit()">Close</button>
       </section>
 
       <section class="box">
         <h2>3 Memory Puzzles</h2>
-        <p style="font-family:sans-serif; font-size:14px; color:#555;">Tap two tiles to swap them and unlock each video.</p>
+        <p style="font-family:sans-serif; font-size:14px; color:#555;">Tap two pieces to swap them and unlock each video.</p>
         <div class="grid3" id="puzzles"></div>
       </section>
 
       <section class="box">
-        <h2>Quick Game</h2>
+        <h2>Quick Nickname Game</h2>
         <p style="margin:8px 0; font-weight:bold;">What is my favorite nickname for you?</p>
-        <button class="btn-sage" style="margin:4px;" onclick="quiz(true)">Laamar dyali</button>
-        <button class="btn-navy" style="margin:4px;" onclick="quiz(false)">Boss</button>
-        <p id="quiz-out" style="margin-top:10px; font-family:sans-serif; font-size:14px; color:var(--terracotta); font-weight:bold;"></p>
+        <button class="btn-rose" style="margin:4px;" onclick="quiz(true)">Lhbib dyali</button>
+        <button class="btn-pink" style="margin:4px;" onclick="quiz(true)">Laamar dyali</button>
+        <button class="btn-indigo" style="margin:4px;" onclick="quiz(false)">Stranger</button>
+        <p id="quiz-out" style="margin-top:10px; font-family:sans-serif; font-size:14px; color:var(--rose); font-weight:bold;"></p>
+      </section>
+
+      <section class="box">
+        <h2>2 Truths & 1 Lie</h2>
+        <p style="font-family:sans-serif; font-size:14px; color:#555;">Tap the one you think is the LIE:</p>
+        <div id="truths-list"></div>
+        <p id="truth-out" style="margin-top:10px; font-family:sans-serif; font-size:14px; color:var(--rose); font-weight:bold;"></p>
+      </section>
+
+      <section class="box">
+        <h2>Catch the Hearts Mini-Game</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; font-size:14px;">
+          <span>Tap the floating hearts to fill the love meter!</span>
+          <strong id="heart-score">Score: 0 / 5</strong>
+        </div>
+        <div class="game-arena" id="arena"></div>
       </section>
 
       <section class="box">
@@ -210,11 +275,17 @@
 I wish you all the good things in this world, w twssel fin bghiti inshaallah alhbib dyali. I really wanna see you succeed, I'm so proud of you, and I deeply appreciate every sacrifice you've made to reach your goals. I'm always by your side for all your moments I want to be with you through every sweet memory and every obstacle that comes your way. May this new year bring you peace, success, health, w koul ma tmanniti.
 I wish I could be with you rn so I can kiss all of you and give you the tightest hug you'd ever have. Happy birthday again, kanbghiiiiik.`;
 
+    const DEFAULT_TRUTHS = [
+      "I think about you every single day.",
+      "I never get tired of talking to you.",
+      "I hate celebrating your birthday (total lie!)."
+    ];
+
     function sampleImg(text, c1, c2) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450">
         <rect width="450" height="450" fill="${c1}"/>
-        <circle cx="225" cy="225" r="110" fill="${c2}" opacity="0.45"/>
-        <text x="225" y="232" font-size="28" fill="#FAF7F2" text-anchor="middle" font-family="Georgia">${text}</text>
+        <circle cx="225" cy="225" r="115" fill="${c2}" opacity="0.45"/>
+        <text x="225" y="232" font-size="28" fill="#FFF8FA" text-anchor="middle" font-family="Georgia">${text}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
@@ -225,10 +296,13 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       return a;
     }
 
-    const colors = [["#141E30","#D96B43"],["#141E30","#8FA893"],["#141E30","#D4AF37"]];
+    const palette = [["#2E2656","#F472B6"],["#1E1B4B","#FBBF24"],["#4C1D4B","#FB7185"]];
     let letter = localStorage.getItem("f_letter") || DEFAULT_LETTER;
+    let truths = JSON.parse(localStorage.getItem("f_truths") || "null") || DEFAULT_TRUTHS;
+    let lieIndex = parseInt(localStorage.getItem("f_lie") || "2", 10);
+
     let data = [0,1,2].map(i => ({
-      img: localStorage.getItem("f_img_"+i) || sampleImg("Memory "+(i+1), colors[i][0], colors[i][1]),
+      img: localStorage.getItem("f_img_"+i) || sampleImg("Memory "+(i+1), palette[i][0], palette[i][1]),
       vidFile: localStorage.getItem("f_vid_"+i) || "",
       vidUrl: localStorage.getItem("f_url_"+i) || "",
       tiles: shuffled(),
@@ -241,6 +315,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         document.getElementById("lock").style.display = "none";
         document.getElementById("app").style.display = "block";
         render();
+        startHeartGame();
       } else {
         document.getElementById("pw-err").textContent = "Try again 😉";
       }
@@ -252,7 +327,14 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       b.style.display = open ? "none" : "block";
       if (!open) {
         document.getElementById("letter-edit").value = letter;
-        [0,1,2].forEach(i => document.getElementById("url"+i).value = data[i].vidUrl);
+        document.getElementById("t0").value = truths[0];
+        document.getElementById("t1").value = truths[1];
+        document.getElementById("t2").value = truths[2];
+        document.getElementById("lie-idx").value = lieIndex + 1;
+        [0,1,2].forEach(i => {
+          document.getElementById("img"+i).value = data[i].img.startsWith("data:") ? "" : data[i].img;
+          document.getElementById("url"+i).value = data[i].vidUrl;
+        });
       }
     }
 
@@ -280,11 +362,33 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
     function saveEdit() {
       const txt = document.getElementById("letter-edit").value.trim();
       if (txt) { letter = txt; localStorage.setItem("f_letter", letter); }
+
+      truths = [
+        document.getElementById("t0").value.trim() || truths[0],
+        document.getElementById("t1").value.trim() || truths[1],
+        document.getElementById("t2").value.trim() || truths[2]
+      ];
+      localStorage.setItem("f_truths", JSON.stringify(truths));
+
+      const chosenLie = parseInt(document.getElementById("lie-idx").value, 10) - 1;
+      if (chosenLie >= 0 && chosenLie <= 2) {
+        lieIndex = chosenLie;
+        localStorage.setItem("f_lie", String(lieIndex));
+      }
+
       [0,1,2].forEach(i => {
+        const imgVal = document.getElementById("img"+i).value.trim();
+        if (imgVal) {
+          data[i].img = imgVal;
+          data[i].tiles = shuffled();
+          data[i].done = false;
+          try { localStorage.setItem("f_img_"+i, imgVal); } catch(_) {}
+        }
         const u = document.getElementById("url"+i).value.trim();
         data[i].vidUrl = u;
-        localStorage.setItem("f_url_"+i, u);
+        try { localStorage.setItem("f_url_"+i, u); } catch(_) {}
       });
+
       render();
       alert("Saved!");
     }
@@ -311,7 +415,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
 
     function vidHtml(item, i) {
       const src = item.vidFile || item.vidUrl;
-      if (!src) return `<p>Video #${i+1} unlocked! Add a video in Edit.</p>`;
+      if (!src) return `<p>Video #${i+1} unlocked! Add a link or video in Edit.</p>`;
       if (src.includes("watch?v=")) {
         const id = src.split("watch?v=")[1].split("&")[0];
         return `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
@@ -365,12 +469,54 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
 
     function quiz(ok) {
       document.getElementById("quiz-out").textContent = ok
-        ? "Yes! Always laamar dyali ❤️"
-        : "Haha nope, it's laamar dyali!";
+        ? "Yes! Always lhbib dyali & laamar dyali ❤️"
+        : "Haha nope, you're my lhbib dyali!";
+    }
+
+    function renderTruths() {
+      const list = document.getElementById("truths-list");
+      list.innerHTML = "";
+      truths.forEach((line, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "truth-btn";
+        btn.textContent = `${idx + 1}. ${line}`;
+        btn.onclick = () => {
+          document.getElementById("truth-out").textContent = (idx === lieIndex)
+            ? "Spot on! You caught the lie 😄"
+            : "Nope, that one is true! Try another.";
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    let heartScore = 0;
+    let heartTimer = null;
+    function startHeartGame() {
+      if (heartTimer) clearInterval(heartTimer);
+      const arena = document.getElementById("arena");
+      heartTimer = setInterval(() => {
+        if (heartScore >= 5) return;
+        arena.innerHTML = "";
+        const h = document.createElement("button");
+        h.className = "heart-target";
+        h.textContent = "💖";
+        h.style.left = Math.floor(Math.random() * 82) + "%";
+        h.style.top = Math.floor(Math.random() * 65) + "%";
+        h.onclick = () => {
+          heartScore++;
+          document.getElementById("heart-score").textContent = `Score: ${heartScore} / 5`;
+          h.remove();
+          if (heartScore >= 5) {
+            arena.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#FFF8FA;font-family:sans-serif;font-weight:bold;">100% Love Meter Unlocked 💖</div>`;
+          }
+        };
+        arena.appendChild(h);
+      }, 950);
     }
 
     function render() {
       renderPuzzles();
+      renderTruths();
       document.getElementById("letter-view").textContent = letter;
     }
   </script>
