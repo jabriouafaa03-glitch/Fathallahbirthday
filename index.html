@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Lhbib Dyali</title>
+  <title>Happy Birthday, Laamar Dyali</title>
   <style>
     :root {
       --indigo: #1E1B4B;
@@ -68,7 +68,7 @@
       font-family: sans-serif;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    button:hover { opacity: 0.94; transform: translateY(-1px); }
+    button:hover { opacity: 0.95; transform: translateY(-1px); }
     .btn-rose { background: var(--rose); color: #fff; }
     .btn-gold { background: var(--gold); color: var(--indigo); }
     .btn-pink { background: var(--pink); color: #fff; }
@@ -117,17 +117,23 @@
       background-size: 300% 300%;
       color: #fff;
       font-weight: bold;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 6px;
+      font-size: 13px;
     }
-    .tile.pick { outline: 3px solid var(--gold); }
+    .tile.empty {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      color: transparent;
+      cursor: default;
+    }
     .vid-box {
       display: none;
-      margin-top: 10px;
-      padding: 10px;
+      margin-top: 12px;
+      padding: 12px;
       border-radius: 12px;
       background: var(--indigo);
       color: #FFF8FA;
@@ -172,7 +178,7 @@
   <section class="lock" id="lock">
     <div class="card">
       <p style="color:var(--gold); font-family:sans-serif; font-size:12px; letter-spacing:1px;">BIRTHDAY SURPRISE</p>
-      <h1 style="margin-top:6px;">For Lhbib Dyali</h1>
+      <h1 style="margin-top:6px;">For Laamar Dyali</h1>
       <div class="clue">"the password kibda b K wkissali biha 😝"</div>
       <input type="password" id="pw" placeholder="Password..." />
       <button class="btn-rose" style="width:100%;" onclick="checkPw()">Unlock</button>
@@ -182,8 +188,8 @@
 
   <div id="app">
     <header>
-      <h1>Happy Birthday, Lhbib Dyali</h1>
-      <p style="margin:8px 0 16px; opacity:0.9;">3 puzzles, 3 videos, games for us, and a letter from my heart.</p>
+      <h1>Happy Birthday, Laamar Dyali</h1>
+      <p style="margin:8px 0 16px; opacity:0.9;">Puzzles, games, and little surprises made just for you.</p>
       <button class="btn-gold" onclick="toggleEdit()">Edit Photos, Videos, Games & Letter</button>
     </header>
 
@@ -191,25 +197,25 @@
       <section class="box" id="edit-box">
         <h3>Customize Everything</h3>
         <p style="font-family:sans-serif; font-size:13px; color:#555; margin-bottom:10px;">
-          Tip: If you upload <code>photo1.jpg</code>, <code>photo2.jpg</code>, <code>photo3.jpg</code> into your GitHub repo, type <code>photo1.jpg</code> in the photo name/link box so it shows for everyone!
+          If you upload <code>photo1.jpg</code>, <code>photo2.jpg</code>, <code>photo3.jpg</code> into your GitHub repo, type <code>photo1.jpg</code> in the photo box so it appears on every device.
         </p>
         <div class="grid3">
           <div>
-            <strong>#1 Photo & Video</strong>
+            <strong>#1 Puzzle Photo & Surprise Video</strong>
             <input type="text" id="img0" placeholder="Photo file or link (e.g. photo1.jpg)" />
             <input type="file" accept="image/*" onchange="upFile(event, 0, 'img')" />
             <input type="file" accept="video/*" onchange="upFile(event, 0, 'vid')" />
             <input type="text" id="url0" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
           <div>
-            <strong>#2 Photo & Video</strong>
+            <strong>#2 Puzzle Photo & Surprise Video</strong>
             <input type="text" id="img1" placeholder="Photo file or link (e.g. photo2.jpg)" />
             <input type="file" accept="image/*" onchange="upFile(event, 1, 'img')" />
             <input type="file" accept="video/*" onchange="upFile(event, 1, 'vid')" />
             <input type="text" id="url1" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
           <div>
-            <strong>#3 Photo & Video</strong>
+            <strong>#3 Puzzle Photo & Surprise Video</strong>
             <input type="text" id="img2" placeholder="Photo file or link (e.g. photo3.jpg)" />
             <input type="file" accept="image/*" onchange="upFile(event, 2, 'img')" />
             <input type="file" accept="video/*" onchange="upFile(event, 2, 'vid')" />
@@ -232,17 +238,17 @@
       </section>
 
       <section class="box">
-        <h2>3 Memory Puzzles</h2>
-        <p style="font-family:sans-serif; font-size:14px; color:#555;">Tap two pieces to swap them and unlock each video.</p>
+        <h2>Memory Puzzles</h2>
+        <p style="font-family:sans-serif; font-size:14px; color:#555;">Slide each piece into its right spot to complete the picture.</p>
         <div class="grid3" id="puzzles"></div>
       </section>
 
       <section class="box">
         <h2>Quick Nickname Game</h2>
-        <p style="margin:8px 0; font-weight:bold;">What is my favorite nickname for you?</p>
-        <button class="btn-rose" style="margin:4px;" onclick="quiz(true)">Lhbib dyali</button>
-        <button class="btn-pink" style="margin:4px;" onclick="quiz(true)">Laamar dyali</button>
-        <button class="btn-indigo" style="margin:4px;" onclick="quiz(false)">Stranger</button>
+        <p style="margin:8px 0; font-weight:bold;">Which nickname do I love calling you the most?</p>
+        <button class="btn-rose" style="margin:4px;" onclick="quiz('laamar')">Laamar dyali</button>
+        <button class="btn-pink" style="margin:4px;" onclick="quiz('lhbib')">Lhbib dyali</button>
+        <button class="btn-indigo" style="margin:4px;" onclick="quiz('honey')">Honey</button>
         <p id="quiz-out" style="margin-top:10px; font-family:sans-serif; font-size:14px; color:var(--rose); font-weight:bold;"></p>
       </section>
 
@@ -290,10 +296,26 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    function shuffled() {
-      const a = [0,1,2,3,4,5,6,7,8];
-      do { a.sort(() => Math.random() - 0.5); } while (a.every((v, i) => v === i));
-      return a;
+    function solvableBoard() {
+      const solved = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      const arr = [...solved];
+      let empty = 8;
+      for (let step = 0; step < 36; step++) {
+        const r = Math.floor(empty / 3);
+        const c = empty % 3;
+        const neighbors = [];
+        if (r > 0) neighbors.push((r - 1) * 3 + c);
+        if (r < 2) neighbors.push((r + 1) * 3 + c);
+        if (c > 0) neighbors.push(r * 3 + (c - 1));
+        if (c < 2) neighbors.push(r * 3 + (c + 1));
+        const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+        [arr[empty], arr[pick]] = [arr[pick], arr[empty]];
+        empty = pick;
+      }
+      if (arr.every((v, i) => v === i)) {
+        [arr[0], arr[1]] = [arr[1], arr[0]];
+      }
+      return arr;
     }
 
     const palette = [["#2E2656","#F472B6"],["#1E1B4B","#FBBF24"],["#4C1D4B","#FB7185"]];
@@ -305,8 +327,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       img: localStorage.getItem("f_img_"+i) || sampleImg("Memory "+(i+1), palette[i][0], palette[i][1]),
       vidFile: localStorage.getItem("f_vid_"+i) || "",
       vidUrl: localStorage.getItem("f_url_"+i) || "",
-      tiles: shuffled(),
-      pick: null,
+      tiles: solvableBoard(),
       done: false
     }));
 
@@ -345,7 +366,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       r.onload = ev => {
         if (kind === "img") {
           data[i].img = ev.target.result;
-          data[i].tiles = shuffled();
+          data[i].tiles = solvableBoard();
           data[i].done = false;
           try { localStorage.setItem("f_img_"+i, ev.target.result); } catch(_) {}
         } else {
@@ -380,7 +401,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         const imgVal = document.getElementById("img"+i).value.trim();
         if (imgVal) {
           data[i].img = imgVal;
-          data[i].tiles = shuffled();
+          data[i].tiles = solvableBoard();
           data[i].done = false;
           try { localStorage.setItem("f_img_"+i, imgVal); } catch(_) {}
         }
@@ -393,29 +414,25 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       alert("Saved!");
     }
 
-    function swapTile(p, pos) {
+    function slideTile(p, pos) {
       const item = data[p];
       if (item.done) return;
-      if (item.pick === null) item.pick = pos;
-      else if (item.pick === pos) item.pick = null;
-      else {
-        [item.tiles[item.pick], item.tiles[pos]] = [item.tiles[pos], item.tiles[item.pick]];
-        item.pick = null;
-        if (item.tiles.every((v, idx) => v === idx)) item.done = true;
-      }
-      renderPuzzles();
-    }
+      const empty = item.tiles.indexOf(8);
+      const r1 = Math.floor(pos / 3), c1 = pos % 3;
+      const r2 = Math.floor(empty / 3), c2 = empty % 3;
+      const isAdjacent = Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
+      if (!isAdjacent) return;
 
-    function solveNow(p) {
-      data[p].tiles = [0,1,2,3,4,5,6,7,8];
-      data[p].pick = null;
-      data[p].done = true;
+      [item.tiles[pos], item.tiles[empty]] = [item.tiles[empty], item.tiles[pos]];
+      if (item.tiles.every((v, idx) => v === idx)) {
+        item.done = true;
+      }
       renderPuzzles();
     }
 
     function vidHtml(item, i) {
       const src = item.vidFile || item.vidUrl;
-      if (!src) return `<p>Video #${i+1} unlocked! Add a link or video in Edit.</p>`;
+      if (!src) return `<p>Surprise gift #${i+1}! Add a video link in Edit whenever you're ready.</p>`;
       if (src.includes("watch?v=")) {
         const id = src.split("watch?v=")[1].split("&")[0];
         return `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
@@ -433,44 +450,40 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       data.forEach((item, p) => {
         const card = document.createElement("div");
         card.className = "p-card";
-        card.innerHTML = `<div style="display:flex;justify-content:space-between;">
-          <strong>Puzzle ${p+1}</strong><span>${item.done ? "Unlocked ✓" : "Locked"}</span>
-        </div>`;
+        card.innerHTML = `<div><strong>Puzzle ${p + 1}</strong></div>`;
 
         const b = document.createElement("div");
         b.className = "board";
         item.tiles.forEach((piece, pos) => {
+          const isEmpty = piece === 8 && !item.done;
           const t = document.createElement("button");
-          t.className = "tile" + (item.pick === pos ? " pick" : "");
-          t.style.backgroundImage = `url("${item.img}")`;
-          t.style.backgroundPosition = `${(piece % 3)*50}% ${Math.floor(piece / 3)*50}%`;
-          t.textContent = item.done ? "" : (pos + 1);
-          t.onclick = () => swapTile(p, pos);
+          t.className = "tile" + (isEmpty ? " empty" : "");
+          if (!isEmpty) {
+            t.style.backgroundImage = `url("${item.img}")`;
+            t.style.backgroundPosition = `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
+          }
+          t.onclick = () => slideTile(p, pos);
           b.appendChild(t);
         });
         card.appendChild(b);
 
-        if (!item.done) {
-          const skip = document.createElement("button");
-          skip.className = "btn-gold";
-          skip.style.fontSize = "12px";
-          skip.textContent = "Solve Puzzle";
-          skip.onclick = () => solveNow(p);
-          card.appendChild(skip);
-        }
-
         const v = document.createElement("div");
         v.className = "vid-box" + (item.done ? " open" : "");
-        v.innerHTML = `<strong>Video #${p+1}</strong>${vidHtml(item, p)}`;
+        v.innerHTML = `<strong>Surprise Gift Unlocked 🎁</strong>${vidHtml(item, p)}`;
         card.appendChild(v);
         c.appendChild(card);
       });
     }
 
-    function quiz(ok) {
-      document.getElementById("quiz-out").textContent = ok
-        ? "Yes! Always lhbib dyali & laamar dyali ❤️"
-        : "Haha nope, you're my lhbib dyali!";
+    function quiz(choice) {
+      const out = document.getElementById("quiz-out");
+      if (choice === "laamar") {
+        out.textContent = "Spot on! Always laamar dyali ❤️";
+      } else if (choice === "lhbib") {
+        out.textContent = "Close, I love that too—but my #1 is laamar dyali!";
+      } else {
+        out.textContent = "Cute, but not quite—try again 😉";
+      }
     }
 
     function renderTruths() {
