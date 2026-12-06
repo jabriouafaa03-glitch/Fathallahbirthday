@@ -141,6 +141,19 @@
       border-radius: 8px;
       max-height: 210px;
     }
+    .kiss-wrap {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2E2656 0%, #5B234A 100%);
+      color: #FFF8FA;
+    }
+    .kiss-wrap video, .kiss-wrap iframe {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 12px;
+      max-height: 320px;
+    }
     .truth-btn {
       width: 100%;
       text-align: left;
@@ -219,6 +232,11 @@
         </div>
 
         <hr style="margin:14px 0; opacity:0.25;" />
+        <strong>Final Kiss Video (Right After the Letter)</strong>
+        <input type="file" accept="video/*" onchange="upKissFile(event)" />
+        <input type="text" id="kiss-url" placeholder="Kiss video link (YouTube / Google Drive / MP4)" />
+
+        <hr style="margin:14px 0; opacity:0.25;" />
         <strong>2 Truths & 1 Lie (Edit statements & mark which one is the LIE)</strong>
         <input type="text" id="t0" placeholder="Statement 1" />
         <input type="text" id="t1" placeholder="Statement 2" />
@@ -266,6 +284,11 @@
       <section class="box">
         <h2>Final Note</h2>
         <div class="letter" id="letter-view"></div>
+
+        <div class="kiss-wrap">
+          <strong>One Last Thing... 😘</strong>
+          <div id="kiss-player"></div>
+        </div>
       </section>
     </main>
   </div>
@@ -301,6 +324,8 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
     let letter = localStorage.getItem("f_letter") || DEFAULT_LETTER;
     let truths = JSON.parse(localStorage.getItem("f_truths") || "null") || DEFAULT_TRUTHS;
     let lieIndex = parseInt(localStorage.getItem("f_lie") || "2", 10);
+    let kissFile = localStorage.getItem("f_kiss_file") || "";
+    let kissUrl = localStorage.getItem("f_kiss_url") || "";
 
     let data = [0,1,2].map(i => ({
       img: localStorage.getItem("f_img_"+i) || sampleImg("Memory "+(i+1), palette[i][0], palette[i][1]),
@@ -328,6 +353,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       b.style.display = open ? "none" : "block";
       if (!open) {
         document.getElementById("letter-edit").value = letter;
+        document.getElementById("kiss-url").value = kissUrl;
         document.getElementById("t0").value = truths[0];
         document.getElementById("t1").value = truths[1];
         document.getElementById("t2").value = truths[2];
@@ -361,9 +387,26 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       r.readAsDataURL(f);
     }
 
+    function upKissFile(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        kissFile = ev.target.result;
+        try { localStorage.setItem("f_kiss_file", kissFile); } catch(_) {
+          alert("Large video won't stay saved—paste a link instead.");
+        }
+        renderKiss();
+      };
+      r.readAsDataURL(f);
+    }
+
     function saveEdit() {
       const txt = document.getElementById("letter-edit").value.trim();
       if (txt) { letter = txt; localStorage.setItem("f_letter", letter); }
+
+      kissUrl = document.getElementById("kiss-url").value.trim();
+      try { localStorage.setItem("f_kiss_url", kissUrl); } catch(_) {}
 
       truths = [
         document.getElementById("t0").value.trim() || truths[0],
@@ -413,9 +456,8 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       renderPuzzles();
     }
 
-    function vidHtml(item, i) {
-      const src = item.vidFile || item.vidUrl;
-      if (!src) return `<p>Surprise gift #${i+1}! Add a video link in Edit whenever you're ready.</p>`;
+    function mediaEmbed(src, fallbackText) {
+      if (!src) return `<p style="margin-top:8px;opacity:0.85;">${fallbackText}</p>`;
       if (src.includes("watch?v=")) {
         const id = src.split("watch?v=")[1].split("&")[0];
         return `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
@@ -450,10 +492,19 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
 
         const v = document.createElement("div");
         v.className = "vid-box" + (item.done ? " open" : "");
-        v.innerHTML = `<strong>Surprise Gift Unlocked 🎁</strong>${vidHtml(item, p)}`;
+        const src = item.vidFile || item.vidUrl;
+        v.innerHTML = `<strong>Surprise Gift Unlocked 🎁</strong>${mediaEmbed(src, `Surprise gift #${p+1}! Add a video link in Edit whenever you're ready.`)}`;
         card.appendChild(v);
         c.appendChild(card);
       });
+    }
+
+    function renderKiss() {
+      const src = kissFile || kissUrl;
+      document.getElementById("kiss-player").innerHTML = mediaEmbed(
+        src,
+        "Your final kiss video goes right here after the letter 😘"
+      );
     }
 
     function quiz(choice) {
@@ -501,7 +552,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
           document.getElementById("heart-score").textContent = `Score: ${heartScore} / 5`;
           h.remove();
           if (heartScore >= 5) {
-            arena.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#FFF8FA;font-family:sans-serif;font-weight:bold;">100% Love Meter Unlocked 💖</div>`;
+            arena.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#FFF8FA;font-family:sans-serif;font-weight:bold;">107% Love Unlocked 💖</div>`;
           }
         };
         arena.appendChild(h);
@@ -512,6 +563,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       renderPuzzles();
       renderTruths();
       document.getElementById("letter-view").textContent = letter;
+      renderKiss();
     }
   </script>
 </body>
