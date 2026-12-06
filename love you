@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Fathallah</title>
+  <style>
+    :root {
+      --navy: #141E30;
+      --cream: #FAF7F2;
+      --terracotta: #D96B43;
+      --sage: #8FA893;
+      --gold: #D4AF37;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    .lock {
+      min-height: 100vh;
+      background: var(--navy);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 30px 22px;
+      max-width: 420px;
+      width: 100%;
+    }
+    .clue {
+      margin: 16px 0;
+      padding: 12px;
+      border-left: 3px solid var(--terracotta);
+      background: rgba(250,247,242,0.08);
+      border-radius: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin: 6px 0 12px;
+      font-family: sans-serif;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: bold;
+      font-family: sans-serif;
+    }
+    .btn-terra { background: var(--terracotta); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-sage { background: var(--sage); color: var(--navy); }
+    .btn-navy { background: var(--navy); color: var(--cream); }
+
+    #app { display: none; padding-bottom: 60px; }
+    header {
+      background: var(--navy);
+      color: var(--cream);
+      padding: 36px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+    .box {
+      background: #fff;
+      border: 1px solid rgba(20,30,48,0.12);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .p-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(20,30,48,0.12);
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      aspect-ratio: 1/1;
+      background: var(--navy);
+      padding: 4px;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+    .tile {
+      background-size: 300% 300%;
+      color: #fff;
+      font-weight: bold;
+      text-shadow: 0 1px 3px #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+    }
+    .tile.pick { outline: 3px solid var(--gold); }
+    .vid-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--cream);
+      font-size: 13px;
+    }
+    .vid-box.open { display: block; }
+    .vid-box video, .vid-box iframe {
+      width: 100%;
+      margin-top: 8px;
+      border-radius: 8px;
+      max-height: 200px;
+    }
+    #edit-box { display: none; border: 2px solid var(--gold); }
+    .letter { white-space: pre-line; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+  <section class="lock" id="lock">
+    <div class="card">
+      <p style="color:var(--gold); font-family:sans-serif; font-size:12px;">BIRTHDAY SURPRISE</p>
+      <h1 style="margin-top:6px;">For Fathallah</h1>
+      <div class="clue">"the password kibda b K wkissali biha 😝"</div>
+      <input type="password" id="pw" placeholder="Password..." />
+      <button class="btn-terra" style="width:100%;" onclick="checkPw()">Unlock</button>
+      <p id="pw-err" style="color:#ff9b80; font-family:sans-serif; font-size:13px; margin-top:8px;"></p>
+    </div>
+  </section>
+
+  <div id="app">
+    <header>
+      <h1 id="title">Happy Birthday, Laamar Dyali</h1>
+      <p style="margin:8px 0 16px; opacity:0.85;">3 puzzles, 3 videos, a quick game, and a note for you.</p>
+      <button class="btn-gold" onclick="toggleEdit()">Edit / Add Photos & Videos</button>
+    </header>
+
+    <main class="wrap">
+      <section class="box" id="edit-box">
+        <h3>Customize Media & Letter</h3>
+        <div class="grid3">
+          <div>
+            <strong>#1 Photo & Video</strong>
+            <input type="file" accept="image/*" onchange="upFile(event, 0, 'img')" />
+            <input type="file" accept="video/*" onchange="upFile(event, 0, 'vid')" />
+            <input type="text" id="url0" placeholder="Video link (YouTube/MP4)" />
+          </div>
+          <div>
+            <strong>#2 Photo & Video</strong>
+            <input type="file" accept="image/*" onchange="upFile(event, 1, 'img')" />
+            <input type="file" accept="video/*" onchange="upFile(event, 1, 'vid')" />
+            <input type="text" id="url1" placeholder="Video link (YouTube/MP4)" />
+          </div>
+          <div>
+            <strong>#3 Photo & Video</strong>
+            <input type="file" accept="image/*" onchange="upFile(event, 2, 'img')" />
+            <input type="file" accept="video/*" onchange="upFile(event, 2, 'vid')" />
+            <input type="text" id="url2" placeholder="Video link (YouTube/MP4)" />
+          </div>
+        </div>
+        <label style="font-family:sans-serif; font-size:13px; font-weight:bold;">Letter</label>
+        <textarea id="letter-edit" rows="6"></textarea>
+        <button class="btn-terra" onclick="saveEdit()">Save</button>
+        <button class="btn-navy" onclick="toggleEdit()">Close</button>
+      </section>
+
+      <section class="box">
+        <h2>3 Memory Puzzles</h2>
+        <p style="font-family:sans-serif; font-size:14px; color:#555;">Tap two tiles to swap them and unlock each video.</p>
+        <div class="grid3" id="puzzles"></div>
+      </section>
+
+      <section class="box">
+        <h2>Quick Game</h2>
+        <p style="margin:8px 0; font-weight:bold;">What is my favorite nickname for you?</p>
+        <button class="btn-sage" style="margin:4px;" onclick="quiz(true)">Laamar dyali</button>
+        <button class="btn-navy" style="margin:4px;" onclick="quiz(false)">Boss</button>
+        <p id="quiz-out" style="margin-top:10px; font-family:sans-serif; font-size:14px; color:var(--terracotta); font-weight:bold;"></p>
+      </section>
+
+      <section class="box">
+        <h2>Final Note</h2>
+        <div class="letter" id="letter-view"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const PASS = "KANBGHIK";
+    const DEFAULT_LETTER = `Happy birthday a Fathallah laamar dyali.
+I wish you all the good things in this world, w twssel fin bghiti inshaallah alhbib dyali. I really wanna see you succeed, I'm so proud of you, and I deeply appreciate every sacrifice you've made to reach your goals. I'm always by your side for all your moments I want to be with you through every sweet memory and every obstacle that comes your way. May this new year bring you peace, success, health, w koul ma tmanniti.
+I wish I could be with you rn so I can kiss all of you and give you the tightest hug you'd ever have. Happy birthday again, kanbghiiiiik.`;
+
+    function sampleImg(text, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450">
+        <rect width="450" height="450" fill="${c1}"/>
+        <circle cx="225" cy="225" r="110" fill="${c2}" opacity="0.45"/>
+        <text x="225" y="232" font-size="28" fill="#FAF7F2" text-anchor="middle" font-family="Georgia">${text}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function shuffled() {
+      const a = [0,1,2,3,4,5,6,7,8];
+      do { a.sort(() => Math.random() - 0.5); } while (a.every((v, i) => v === i));
+      return a;
+    }
+
+    const colors = [["#141E30","#D96B43"],["#141E30","#8FA893"],["#141E30","#D4AF37"]];
+    let letter = localStorage.getItem("f_letter") || DEFAULT_LETTER;
+    let data = [0,1,2].map(i => ({
+      img: localStorage.getItem("f_img_"+i) || sampleImg("Memory "+(i+1), colors[i][0], colors[i][1]),
+      vidFile: localStorage.getItem("f_vid_"+i) || "",
+      vidUrl: localStorage.getItem("f_url_"+i) || "",
+      tiles: shuffled(),
+      pick: null,
+      done: false
+    }));
+
+    function checkPw() {
+      if (document.getElementById("pw").value.trim().toUpperCase() === PASS) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        render();
+      } else {
+        document.getElementById("pw-err").textContent = "Try again 😉";
+      }
+    }
+
+    function toggleEdit() {
+      const b = document.getElementById("edit-box");
+      const open = b.style.display === "block";
+      b.style.display = open ? "none" : "block";
+      if (!open) {
+        document.getElementById("letter-edit").value = letter;
+        [0,1,2].forEach(i => document.getElementById("url"+i).value = data[i].vidUrl);
+      }
+    }
+
+    function upFile(e, i, kind) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        if (kind === "img") {
+          data[i].img = ev.target.result;
+          data[i].tiles = shuffled();
+          data[i].done = false;
+          try { localStorage.setItem("f_img_"+i, ev.target.result); } catch(_) {}
+        } else {
+          data[i].vidFile = ev.target.result;
+          try { localStorage.setItem("f_vid_"+i, ev.target.result); } catch(_) {
+            alert("Large video won't stay saved—paste a link instead.");
+          }
+        }
+        renderPuzzles();
+      };
+      r.readAsDataURL(f);
+    }
+
+    function saveEdit() {
+      const txt = document.getElementById("letter-edit").value.trim();
+      if (txt) { letter = txt; localStorage.setItem("f_letter", letter); }
+      [0,1,2].forEach(i => {
+        const u = document.getElementById("url"+i).value.trim();
+        data[i].vidUrl = u;
+        localStorage.setItem("f_url_"+i, u);
+      });
+      render();
+      alert("Saved!");
+    }
+
+    function swapTile(p, pos) {
+      const item = data[p];
+      if (item.done) return;
+      if (item.pick === null) item.pick = pos;
+      else if (item.pick === pos) item.pick = null;
+      else {
+        [item.tiles[item.pick], item.tiles[pos]] = [item.tiles[pos], item.tiles[item.pick]];
+        item.pick = null;
+        if (item.tiles.every((v, idx) => v === idx)) item.done = true;
+      }
+      renderPuzzles();
+    }
+
+    function solveNow(p) {
+      data[p].tiles = [0,1,2,3,4,5,6,7,8];
+      data[p].pick = null;
+      data[p].done = true;
+      renderPuzzles();
+    }
+
+    function vidHtml(item, i) {
+      const src = item.vidFile || item.vidUrl;
+      if (!src) return `<p>Video #${i+1} unlocked! Add a video in Edit.</p>`;
+      if (src.includes("watch?v=")) {
+        const id = src.split("watch?v=")[1].split("&")[0];
+        return `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
+      }
+      if (src.includes("youtu.be/")) {
+        const id = src.split("youtu.be/")[1].split("?")[0];
+        return `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
+      }
+      return `<video controls src="${src}"></video>`;
+    }
+
+    function renderPuzzles() {
+      const c = document.getElementById("puzzles");
+      c.innerHTML = "";
+      data.forEach((item, p) => {
+        const card = document.createElement("div");
+        card.className = "p-card";
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;">
+          <strong>Puzzle ${p+1}</strong><span>${item.done ? "Unlocked ✓" : "Locked"}</span>
+        </div>`;
+
+        const b = document.createElement("div");
+        b.className = "board";
+        item.tiles.forEach((piece, pos) => {
+          const t = document.createElement("button");
+          t.className = "tile" + (item.pick === pos ? " pick" : "");
+          t.style.backgroundImage = `url("${item.img}")`;
+          t.style.backgroundPosition = `${(piece % 3)*50}% ${Math.floor(piece / 3)*50}%`;
+          t.textContent = item.done ? "" : (pos + 1);
+          t.onclick = () => swapTile(p, pos);
+          b.appendChild(t);
+        });
+        card.appendChild(b);
+
+        if (!item.done) {
+          const skip = document.createElement("button");
+          skip.className = "btn-gold";
+          skip.style.fontSize = "12px";
+          skip.textContent = "Solve Puzzle";
+          skip.onclick = () => solveNow(p);
+          card.appendChild(skip);
+        }
+
+        const v = document.createElement("div");
+        v.className = "vid-box" + (item.done ? " open" : "");
+        v.innerHTML = `<strong>Video #${p+1}</strong>${vidHtml(item, p)}`;
+        card.appendChild(v);
+        c.appendChild(card);
+      });
+    }
+
+    function quiz(ok) {
+      document.getElementById("quiz-out").textContent = ok
+        ? "Yes! Always laamar dyali ❤️"
+        : "Haha nope, it's laamar dyali!";
+    }
+
+    function render() {
+      renderPuzzles();
+      document.getElementById("letter-view").textContent = letter;
+    }
+  </script>
+</body>
+</html>
