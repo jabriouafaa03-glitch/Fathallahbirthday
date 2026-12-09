@@ -14,18 +14,24 @@
       --pink: #F472B6;
       --gold: #FBBF24;
       --ink: #1F1937;
+      --bg-image: url("bg.jpg");
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Georgia, serif;
-      background: linear-gradient(180deg, var(--blush) 0%, var(--peach) 100%);
+      background:
+        linear-gradient(180deg, rgba(30, 27, 75, 0.42) 0%, rgba(124, 45, 85, 0.34) 55%, rgba(30, 27, 75, 0.48) 100%),
+        var(--bg-image) center / cover fixed no-repeat,
+        linear-gradient(180deg, var(--blush) 0%, var(--peach) 100%);
       color: var(--ink);
       line-height: 1.6;
       min-height: 100vh;
     }
     .lock {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #37306B 0%, var(--indigo) 70%);
+      background:
+        radial-gradient(circle at top, rgba(55, 48, 107, 0.55) 0%, rgba(30, 27, 75, 0.72) 72%),
+        var(--bg-image) center / cover no-repeat;
       color: #FFF8FA;
       display: flex;
       align-items: center;
@@ -34,19 +40,20 @@
       text-align: center;
     }
     .card {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(251, 191, 36, 0.65);
+      background: rgba(30, 27, 75, 0.58);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.72);
       border-radius: 22px;
       padding: 30px 22px;
       max-width: 430px;
       width: 100%;
+      box-shadow: 0 14px 34px rgba(15, 12, 41, 0.35);
     }
     .clue {
       margin: 16px 0;
       padding: 12px;
       border-left: 3px solid var(--pink);
-      background: rgba(255, 228, 230, 0.14);
+      background: rgba(255, 228, 230, 0.16);
       border-radius: 10px;
     }
     input, textarea {
@@ -76,7 +83,8 @@
 
     #app { display: none; padding-bottom: 60px; }
     header {
-      background: linear-gradient(135deg, var(--indigo) 0%, #3B2F7A 60%, #7C2D55 100%);
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.86) 0%, rgba(59, 47, 122, 0.82) 60%, rgba(124, 45, 85, 0.84) 100%);
+      backdrop-filter: blur(8px);
       color: #FFF8FA;
       padding: 36px 20px;
       text-align: center;
@@ -84,12 +92,13 @@
     }
     .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px; }
     .box {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(225, 29, 72, 0.16);
+      background: rgba(255, 241, 245, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       border-radius: 20px;
       padding: 20px;
       margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(30, 27, 75, 0.06);
+      box-shadow: 0 10px 26px rgba(15, 12, 41, 0.18);
     }
     .grid3 {
       display: grid;
@@ -98,10 +107,10 @@
       margin-top: 12px;
     }
     .p-card {
-      background: var(--blush);
+      background: rgba(255, 255, 255, 0.84);
       border-radius: 14px;
       padding: 14px;
-      border: 1px solid rgba(244, 114, 182, 0.35);
+      border: 1px solid rgba(244, 114, 182, 0.4);
     }
     .board {
       display: grid;
@@ -141,23 +150,10 @@
       border-radius: 8px;
       max-height: 210px;
     }
-    .kiss-wrap {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #2E2656 0%, #5B234A 100%);
-      color: #FFF8FA;
-    }
-    .kiss-wrap video, .kiss-wrap iframe {
-      width: 100%;
-      margin-top: 10px;
-      border-radius: 12px;
-      max-height: 320px;
-    }
     .truth-btn {
       width: 100%;
       text-align: left;
-      background: var(--blush);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--ink);
       border: 1px solid rgba(225, 29, 72, 0.25);
       margin-top: 8px;
@@ -166,7 +162,7 @@
       position: relative;
       height: 170px;
       border-radius: 14px;
-      background: linear-gradient(180deg, #2E2656 0%, #582C5C 100%);
+      background: linear-gradient(180deg, rgba(46, 38, 86, 0.9) 0%, rgba(88, 44, 92, 0.9) 100%);
       overflow: hidden;
       margin-top: 10px;
       border: 2px solid var(--gold);
@@ -176,6 +172,21 @@
       font-size: 28px;
       background: transparent;
       padding: 4px;
+    }
+    .kiss-reward {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2E2656 0%, #5B234A 100%);
+      color: #FFF8FA;
+    }
+    .kiss-reward.open { display: block; }
+    .kiss-reward video, .kiss-reward iframe {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 12px;
+      max-height: 320px;
     }
     #edit-box { display: none; border: 2px solid var(--gold); }
     .letter { white-space: pre-line; font-size: 16px; }
@@ -203,38 +214,38 @@
 
     <main class="wrap">
       <section class="box" id="edit-box">
-        <h3>Customize Everything</h3>
+        <h3>Customize Everything in Order</h3>
         <p style="font-family:sans-serif; font-size:13px; color:#555; margin-bottom:10px;">
-          Upload <code>photo1.jpg</code>, <code>photo2.jpg</code>, <code>photo3.jpg</code> into your GitHub repo, then type <code>photo1.jpg</code> in the box so Fathallah sees them on his phone too.
+          Pre-wired to your GitHub files (<code>Pic 1.jpg</code>, <code>Screenshot2.jpg</code>, <code>Pic 3.jpg</code>, <code>Video 1.mp4</code>, <code>2025-08-28-155858732.mp4</code>, <code>Video3.mp4</code>, <code>kiss.mp4</code>) or edit any field below.
         </p>
         <div class="grid3">
           <div>
-            <strong>#1 Puzzle Photo & Surprise Video</strong>
-            <input type="text" id="img0" placeholder="Photo file or link (e.g. photo1.jpg)" />
+            <strong>1. Puzzle 1 Photo & Video 1</strong>
+            <input type="text" id="img0" placeholder="Photo file/link for Puzzle 1" />
             <input type="file" accept="image/*" onchange="upFile(event, 0, 'img')" />
+            <input type="text" id="url0" placeholder="Video 1 file/link" />
             <input type="file" accept="video/*" onchange="upFile(event, 0, 'vid')" />
-            <input type="text" id="url0" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
           <div>
-            <strong>#2 Puzzle Photo & Surprise Video</strong>
-            <input type="text" id="img1" placeholder="Photo file or link (e.g. photo2.jpg)" />
+            <strong>2. Puzzle 2 Photo & Video 2</strong>
+            <input type="text" id="img1" placeholder="Photo file/link for Puzzle 2" />
             <input type="file" accept="image/*" onchange="upFile(event, 1, 'img')" />
+            <input type="text" id="url1" placeholder="Video 2 file/link" />
             <input type="file" accept="video/*" onchange="upFile(event, 1, 'vid')" />
-            <input type="text" id="url1" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
           <div>
-            <strong>#3 Puzzle Photo & Surprise Video</strong>
-            <input type="text" id="img2" placeholder="Photo file or link (e.g. photo3.jpg)" />
+            <strong>3. Puzzle 3 Photo & Video 3</strong>
+            <input type="text" id="img2" placeholder="Photo file/link for Puzzle 3" />
             <input type="file" accept="image/*" onchange="upFile(event, 2, 'img')" />
+            <input type="text" id="url2" placeholder="Video 3 file/link" />
             <input type="file" accept="video/*" onchange="upFile(event, 2, 'vid')" />
-            <input type="text" id="url2" placeholder="Video link (YouTube/Drive/MP4)" />
           </div>
         </div>
 
         <hr style="margin:14px 0; opacity:0.25;" />
-        <strong>Final Kiss Video (Right After the Letter)</strong>
+        <strong>Catch the Hearts Reward Video (Unlocks at 5 / 5 Hearts)</strong>
+        <input type="text" id="kiss-url" placeholder="Kiss video file/link (e.g. kiss.mp4)" />
         <input type="file" accept="video/*" onchange="upKissFile(event)" />
-        <input type="text" id="kiss-url" placeholder="Kiss video link (YouTube / Google Drive / MP4)" />
 
         <hr style="margin:14px 0; opacity:0.25;" />
         <strong>2 Truths & 1 Lie (Edit statements & mark which one is the LIE)</strong>
@@ -275,20 +286,20 @@
       <section class="box">
         <h2>Catch the Hearts Mini-Game</h2>
         <div style="display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; font-size:14px;">
-          <span>Tap the floating hearts to fill the love meter!</span>
+          <span>Catch 5 floating hearts to unlock your surprise!</span>
           <strong id="heart-score">Score: 0 / 5</strong>
         </div>
         <div class="game-arena" id="arena"></div>
+
+        <div class="kiss-reward" id="kiss-reward">
+          <strong>5 / 5 Hearts Caught — Surprise Unlocked 😘</strong>
+          <div id="kiss-player"></div>
+        </div>
       </section>
 
       <section class="box">
         <h2>Final Note</h2>
         <div class="letter" id="letter-view"></div>
-
-        <div class="kiss-wrap">
-          <strong>One Last Thing... 😘</strong>
-          <div id="kiss-player"></div>
-        </div>
       </section>
     </main>
   </div>
@@ -305,14 +316,12 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       "I hate celebrating your birthday (total lie!)."
     ];
 
-    function sampleImg(text, c1, c2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450">
-        <rect width="450" height="450" fill="${c1}"/>
-        <circle cx="225" cy="225" r="115" fill="${c2}" opacity="0.45"/>
-        <text x="225" y="232" font-size="28" fill="#FFF8FA" text-anchor="middle" font-family="Georgia">${text}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+    const PRESET_MEDIA = [
+      { img: "Pic 1.jpg", vid: "Video 1.mp4" },
+      { img: "Screenshot2.jpg", vid: "2025-08-28-155858732.mp4" },
+      { img: "Pic 3.jpg", vid: "Video3.mp4" }
+    ];
+    const PRESET_KISS = "kiss.mp4";
 
     function shuffled9() {
       const a = [0,1,2,3,4,5,6,7,8];
@@ -320,17 +329,16 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       return a;
     }
 
-    const palette = [["#2E2656","#F472B6"],["#1E1B4B","#FBBF24"],["#4C1D4B","#FB7185"]];
     let letter = localStorage.getItem("f_letter") || DEFAULT_LETTER;
     let truths = JSON.parse(localStorage.getItem("f_truths") || "null") || DEFAULT_TRUTHS;
     let lieIndex = parseInt(localStorage.getItem("f_lie") || "2", 10);
     let kissFile = localStorage.getItem("f_kiss_file") || "";
-    let kissUrl = localStorage.getItem("f_kiss_url") || "";
+    let kissUrl = localStorage.getItem("f_kiss_url") || PRESET_KISS;
 
     let data = [0,1,2].map(i => ({
-      img: localStorage.getItem("f_img_"+i) || sampleImg("Memory "+(i+1), palette[i][0], palette[i][1]),
+      img: localStorage.getItem("f_img_"+i) || PRESET_MEDIA[i].img,
       vidFile: localStorage.getItem("f_vid_"+i) || "",
-      vidUrl: localStorage.getItem("f_url_"+i) || "",
+      vidUrl: localStorage.getItem("f_url_"+i) || PRESET_MEDIA[i].vid,
       tiles: shuffled9(),
       pick: null,
       done: false
@@ -379,7 +387,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         } else {
           data[i].vidFile = ev.target.result;
           try { localStorage.setItem("f_vid_"+i, ev.target.result); } catch(_) {
-            alert("Large video won't stay saved—paste a link instead.");
+            alert("Large video won't stay saved—enter its file name or link instead.");
           }
         }
         renderPuzzles();
@@ -394,7 +402,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       r.onload = ev => {
         kissFile = ev.target.result;
         try { localStorage.setItem("f_kiss_file", kissFile); } catch(_) {
-          alert("Large video won't stay saved—paste a link instead.");
+          alert("Large video won't stay saved—enter its file name or link instead.");
         }
         renderKiss();
       };
@@ -466,7 +474,8 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         const id = src.split("youtu.be/")[1].split("?")[0];
         return `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
       }
-      return `<video controls src="${src}"></video>`;
+      const safeSrc = encodeURI(src);
+      return `<video controls src="${safeSrc}"></video>`;
     }
 
     function renderPuzzles() {
@@ -482,7 +491,8 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         item.tiles.forEach((piece, pos) => {
           const t = document.createElement("button");
           t.className = "tile" + (item.pick === pos ? " pick" : "");
-          t.style.backgroundImage = `url("${item.img}")`;
+          const safeImg = encodeURI(item.img);
+          t.style.backgroundImage = `url("${safeImg}")`;
           t.style.backgroundPosition = `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
           t.textContent = item.done ? "" : (pos + 1);
           t.onclick = () => swapTile(p, pos);
@@ -493,7 +503,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
         const v = document.createElement("div");
         v.className = "vid-box" + (item.done ? " open" : "");
         const src = item.vidFile || item.vidUrl;
-        v.innerHTML = `<strong>Surprise Gift Unlocked 🎁</strong>${mediaEmbed(src, `Surprise gift #${p+1}! Add a video link in Edit whenever you're ready.`)}`;
+        v.innerHTML = `<strong>Surprise Gift #${p + 1} Unlocked 🎁</strong>${mediaEmbed(src, `Video #${p + 1} will appear here once added.`)}`;
         card.appendChild(v);
         c.appendChild(card);
       });
@@ -503,7 +513,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
       const src = kissFile || kissUrl;
       document.getElementById("kiss-player").innerHTML = mediaEmbed(
         src,
-        "Your final kiss video goes right here after the letter 😘"
+        "Add your kiss video file/link in Edit to play it right here 😘"
       );
     }
 
@@ -539,6 +549,7 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
     function startHeartGame() {
       if (heartTimer) clearInterval(heartTimer);
       const arena = document.getElementById("arena");
+      const rewardBox = document.getElementById("kiss-reward");
       heartTimer = setInterval(() => {
         if (heartScore >= 5) return;
         arena.innerHTML = "";
@@ -552,7 +563,10 @@ I wish I could be with you rn so I can kiss all of you and give you the tightest
           document.getElementById("heart-score").textContent = `Score: ${heartScore} / 5`;
           h.remove();
           if (heartScore >= 5) {
-            arena.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#FFF8FA;font-family:sans-serif;font-weight:bold;">107% Love Unlocked 💖</div>`;
+            clearInterval(heartTimer);
+            arena.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#FFF8FA;font-family:sans-serif;font-weight:bold;">5 / 5 Caught — Your Kiss Surprise Is Ready 😘</div>`;
+            rewardBox.classList.add("open");
+            renderKiss();
           }
         };
         arena.appendChild(h);
